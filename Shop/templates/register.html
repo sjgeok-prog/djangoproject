@@ -1,0 +1,39 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pix - Регистрация</title>
+    <link rel="stylesheet" href="{%static 'css/register.css'%}">
+</head>
+<body>
+
+<header>
+    <div class="logo">Pix</div>
+    <a href="/" class="nav-btn">Назад</a>
+</header>
+
+<main class="main-content">
+    <div class="form-container">
+        <h1>Регистрация</h1>
+        <form method="post">
+             {%csrf_token%}
+            <div class="input-group">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                {{form.username}}
+            </div>
+            <div class="input-group">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{form.email}}
+            </div>
+            <div class="input-group">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                {{form.password}}
+            </div>
+            <button type="submit" class="submit-btn">Регистрация</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

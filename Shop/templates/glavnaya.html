@@ -1,0 +1,41 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pix - Главная</title>
+    <link rel="stylesheet" href="{%static 'css/glavnaya.css'%}">
+</head>
+<body>
+
+<header>
+    <div class="logo">Pix</div>
+               <div class="nav-buttons">
+            {% if user.is_authenticated %}
+                <a href="cart/" class="nav-btn">Корзина</a>
+                <a href="logout123/" class="nav-btn">Выход</a>
+            {% else %}
+                <a href="login/" class="nav-btn">Вход</a>
+                <a href="register/" class="nav-btn">Регистрация</a>
+            {% endif %}
+        </div>
+</header>
+
+<main class="container">
+    <div class="grid">
+        {%for product in products%}
+        <div class="card">
+            <img src="{{ product.image.url }}" alt="Товар 1">
+            <div class="card-content">
+                <div class="card-title">{{ product.name }}</div>
+                <div class="card-desc">{{product.description}}</div>
+                <div class="card-price">{{product.price}}</div>
+                <a href="add_to_cart/{{product.id}}"><button class="card-btn">В корзину</button></a>
+            </div>
+        </div>
+        {%endfor%}
+    </div>
+</main>
+</body>
+</html>
